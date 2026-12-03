@@ -1,0 +1,17 @@
+services:
+  opencode:
+    build: .
+    ports:
+      - "4096:4096"
+    environment:
+      # Set this in your shell or in a local .env file. Never commit a real password.
+      OPENCODE_SERVER_PASSWORD: ${OPENCODE_SERVER_PASSWORD:?Set OPENCODE_SERVER_PASSWORD before starting}
+    volumes:
+      - opencode-data:/root/.local/share/opencode
+      - opencode-config:/root/.config/opencode
+      - ./workspace:/workspace
+    restart: unless-stopped
+
+volumes:
+  opencode-data:
+  opencode-config:
